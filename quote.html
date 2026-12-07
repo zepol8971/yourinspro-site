@@ -178,9 +178,14 @@
 </div></footer>
 
 <script>
-/* Quote requests are emailed to the agency through FormSubmit (already activated for Quotes@YourInsPro.com).
+/* Quote requests are emailed to the agency (Quotes@YourInsPro.com) by the agency's own Google Apps Script relay (replaced FormSubmit 12/7/2026).
    No file uploads: clients text or email their documents. */
-const FORM_ENDPOINT = 'https://formsubmit.co/ajax/Quotes@YourInsPro.com';
+const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxCpUDzPkdKaIeAf5Okj4U8yKJyXrIR-lRmSxcnC2dqN7EwnZK73HIqOMecU-o4ynNe9A/exec';
+function relayBody(site, data, files) {
+  var f = {}; Object.keys(data).forEach(function (k) { if (k.charAt(0) !== '_') f[k] = data[k]; });
+  return JSON.stringify({ action: 'form', site: site, subject: data._subject, honey: data._honey || '', replyTo: data.Email || data['Email address'] || '', fields: f, files: files || [] });
+}
+
 const PAGE_LOADED = Date.now();
 async function sendRequest(e) {
   e.preventDefault();
@@ -202,9 +207,9 @@ async function sendRequest(e) {
   btn.disabled = true; status.className = 'status'; status.textContent = 'Sending... this can take up to a minute, please keep this page open.';
   const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 120000);
   try {
-    const r = await fetch(FORM_ENDPOINT, { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) });
+    const r = await fetch(FORM_ENDPOINT, { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: relayBody('yip', data) });
     const j = await r.json();
-    if (!r.ok || String(j.success) === 'false') throw new Error('send failed');
+    if (!r.ok || !j.ok) throw new Error('send failed');
     form.reset(); window.yipTrack && window.yipTrack('generate_lead', { method: 'quote_form' }); status.className = 'status ok'; status.textContent = 'Thanks! I got your request and will reach out the same business day. Text your dec page and license photos to (904) JOSE-PRO to speed things up. - Jose';
   } catch (err) {
     status.className = 'status err'; status.textContent = "Sorry, that didn't go through. Please call or text (904) JOSE-PRO, (904) 567-3776.";

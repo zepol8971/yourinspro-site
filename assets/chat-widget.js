@@ -6,7 +6,12 @@
   if (window.__yipChat) return;
   window.__yipChat = true;
 
-  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/Quotes@YourInsPro.com';
+  var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxCpUDzPkdKaIeAf5Okj4U8yKJyXrIR-lRmSxcnC2dqN7EwnZK73HIqOMecU-o4ynNe9A/exec';
+  function relayBody(site, data, files) {
+    var f = {}; Object.keys(data).forEach(function (k) { if (k.charAt(0) !== '_') f[k] = data[k]; });
+    return JSON.stringify({ action: 'form', site: site, subject: data._subject, honey: data._honey || '', replyTo: data.Email || data['Email address'] || '', fields: f, files: files || [] });
+  }
+  
   var PHONE_DISPLAY = '904-JOSE-PRO (904-567-3776)';
   var SMS = 'sms:+19045673776';
   var LINES = ['Home', 'Auto', 'Renters', 'Condo', 'Landlord', 'Life', 'Business', 'Flood', 'Other'];
@@ -197,10 +202,10 @@
         'Page URL': location.href
       };
       send.disabled = true; send.textContent = 'Sending...';
-      fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+      fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: relayBody('yip', data) })
         .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (res) {
-          if (!res.ok || String(res.j && res.j.success) === 'false') throw new Error('fail');
+          if (!res.ok || !(res.j && res.j.ok)) throw new Error('fail');
           removeForm();
           say('Thanks, ' + v(name) + '! Your request was sent to Jose. He will reach out ' + (kind === 'quote' ? 'the same business day' : 'at your requested time') + '.', 'bot');
           setActs([backBtn()]);
