@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src 'self'; object-src 'none'; base-uri 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0a1130">
+<title>Santa Claims | Your Insurance Pro</title>
+<meta name="description" content="It snowed in Clay County, Florida, and nobody knows how to drive in it. Drive Santa's sleigh, dodge the snowmobiles and catch the elves faking crashes. A free game that teaches safe driving and how insurance works.">
+<meta property="og:title" content="Santa Claims: catch the faking elves">
+<meta property="og:description" content="Drive Santa's sleigh. Dodge the snowmobiles. Photograph the elves faking it. A free game that teaches safe driving and how insurance works.">
+<meta property="og:image" content="https://yourinspro.com/santa/img/share.jpg">
+<meta property="og:url" content="https://yourinspro.com/santa/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://yourinspro.com/santa/">
+<link rel="icon" type="image/png" href="img/emblem.png">
+<link rel="preload" href="img/Montserrat-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* One full-screen 3D street. Everything on top of it is small, high contrast, and out of the driving lanes.
+   Night navy + candy red + bulb gold, with YIP teal kept for "your agent" and the quote button. */
+@font-face{font-family:Mont;font-weight:700;src:url(img/Montserrat-Bold.woff2) format("woff2");font-display:swap}
+:root{--txt:"Avenir Next",ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif;--night:#0a1130;--navy:#10274a;--teal:#2bb3a6;--gold:#ffcf4a;--red:#e3303b;--snow:#f5f8ff;--ice:#b9cbf0;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--night);color:var(--snow);font:700 16px/1.35 Mont,"Avenir Next",ui-sans-serif,system-ui,sans-serif;overscroll-behavior:none}
+[hidden]{display:none!important}
+#g{position:fixed;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.pt{padding-top:max(12px,env(safe-area-inset-top))}
+/* ---- in-game readouts */
+#hud{position:absolute;inset:0;pointer-events:none;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));opacity:0;transition:opacity .4s}
+#g.play #hud{opacity:1}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:10px}
+.lab{font-size:.68rem;color:var(--ice);text-shadow:0 1px 3px #0009}
+#score{font-size:clamp(1.5rem,6vw,2.1rem);line-height:1.05;font-variant-numeric:tabular-nums;text-shadow:0 2px 0 #0a1130,0 3px 10px #000a}
+#rate{background:var(--snow);color:var(--navy);border-radius:14px;padding:7px 16px 8px;text-align:center;box-shadow:0 5px 0 #0006,inset 0 0 0 3px #fff;transition:background .25s,color .25s;position:relative}
+#rate .lab{color:#51658c;text-shadow:none;display:block;margin-bottom:-2px}
+#rate b{font-size:clamp(1.45rem,5.6vw,1.95rem);line-height:1.05;font-variant-numeric:tabular-nums}
+#rate small{font-size:.8rem}
+#rate.up{background:var(--red);color:#fff}#rate.up .lab{color:#ffd9d9}
+#rate.dn{background:#25b574;color:#fff}#rate.dn .lab{color:#d4ffe9}
+.right{display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+.row{display:flex;gap:5px;align-items:center}
+.row svg{width:clamp(24px,7vw,30px);height:clamp(24px,7vw,30px);display:block;filter:drop-shadow(0 2px 2px #0008)}
+#dents svg{fill:var(--gold);transition:fill .2s,transform .3s}
+#dents svg.off{fill:#5b6688;transform:rotate(32deg) scale(.86)}
+#shots svg{fill:none;stroke:#b9cbf0;stroke-width:2.2;opacity:.75}
+#shots svg.on{fill:#ffcf4a;stroke:#fff;opacity:1}
+#sh{display:flex;align-items:center;gap:4px;font-size:1rem;color:#9ff3e6;text-shadow:0 2px 3px #000a}
+#sh svg{fill:var(--teal)}
+/* messages from the agent, and calls */
+#msg{position:absolute;left:max(12px,env(safe-area-inset-left));top:calc(max(12px,env(safe-area-inset-top)) + 84px);display:flex;gap:9px;align-items:center;max-width:min(300px,74vw);background:#0e2347ee;border:2px solid var(--teal);border-radius:16px 16px 16px 5px;padding:7px 13px 8px 8px;transform:translateX(-120%);transition:transform .32s cubic-bezier(.2,1.3,.4,1);font-size:.9rem;line-height:1.25}
+#msg.on{transform:none}
+#msg img{width:44px;height:44px;border-radius:50%;background:#cfe9f3;flex:none;object-fit:cover}
+#msg i{font-style:normal;display:block;color:#8ff0e2;font-size:.68rem}
+#call{position:absolute;right:max(10px,env(safe-area-inset-right));top:calc(max(12px,env(safe-area-inset-top)) + 128px);width:158px;background:#0d1226f2;border:3px solid #39456f;border-radius:22px;padding:13px 11px 11px;text-align:center;transform:translateX(125%) rotate(6deg);transition:transform .35s cubic-bezier(.2,1.3,.4,1);pointer-events:auto;box-shadow:0 12px 30px #0008}
+#call.on{transform:none;animation:ring .5s infinite}
+@keyframes ring{0%,100%{rotate:0deg}25%{rotate:-1.8deg}75%{rotate:1.8deg}}
+#call b{display:block;font-size:1rem;line-height:1.15;margin:3px 0 9px}
+#call button{width:100%;border-radius:12px;padding:10px 6px;font-size:.86rem;min-height:42px}
+#ans{background:#24b36b;color:#06240f;margin-bottom:6px}#ign{background:#2b3560}
+#big{position:absolute;left:0;right:0;top:27%;text-align:center;font-size:clamp(1.4rem,6.6vw,3.4rem);line-height:1;color:var(--gold);text-shadow:0 3px 0 #7a1120,0 5px 18px #000b;opacity:0}
+#big.on{animation:pop 1.15s both}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}14%{opacity:1;transform:scale(1.12)}24%{transform:scale(1)}78%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
+/* things pinned to people in the street */
+.bub{position:absolute;left:0;top:0;background:#fff;color:#17223f;border-radius:14px;padding:6px 11px 7px;font-size:clamp(.72rem,3.1vw,.95rem);line-height:1.12;max-width:180px;text-align:center;will-change:transform;box-shadow:0 3px 0 #0004}
+.bub::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-top-color:#fff;border-bottom:0}
+.bub.bad{background:var(--gold)}.bub.bad::after{border-top-color:var(--gold)}
+.bub.santa{background:var(--red);color:#fff}.bub.santa::after{border:7px solid transparent;border-bottom-color:var(--red);border-top:0;bottom:auto;top:-7px}
+.br{position:absolute;left:0;top:0;will-change:transform;--b:3px solid var(--gold);animation:br .55s infinite alternate}
+.br i{position:absolute;width:30%;height:30%;border:var(--b);border-radius:5px}
+.br i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.br i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.br i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.br i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+@keyframes br{to{opacity:.55}}
+.pol{position:absolute;left:max(12px,env(safe-area-inset-left));top:calc(max(12px,env(safe-area-inset-top)) + 186px);width:min(clamp(112px,30vw,168px),25vh);z-index:2;background:#fbfaf5;padding:8px 8px 6px;border-radius:4px;box-shadow:0 14px 34px #000a;color:#27324f;font-size:.82rem;text-align:center;line-height:1.15;animation:pol 1.5s forwards cubic-bezier(.3,.9,.3,1)}
+.pol img,.pol canvas{display:block;width:100%;aspect-ratio:1;margin-bottom:6px;background:#223}
+.pol::after{content:"FAKING IT";position:absolute;left:50%;top:66%;transform:translate(-50%,-50%) rotate(-11deg);color:var(--red);border:3px solid var(--red);border-radius:6px;padding:2px 8px;font-size:1rem;white-space:nowrap;background:#fffc}
+@keyframes pol{0%{transform:scale(.2) rotate(-30deg);opacity:0}16%{transform:scale(1.05) rotate(-5deg);opacity:1}70%{transform:rotate(-3deg);opacity:1}100%{transform:translate(62vw,-22vh) scale(.12) rotate(24deg);opacity:0}}
+@keyframes polr{0%{transform:scale(.2) rotate(30deg);opacity:0}16%{transform:scale(1.05) rotate(5deg);opacity:1}70%{transform:rotate(3deg);opacity:1}100%{transform:translate(0,-26vh) scale(.12) rotate(-14deg);opacity:0}}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#frost{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(ellipse at 50% 45%,#dceaff33 0 22%,#dceafff0 78%)}
+/* thumbs */
+#pads{position:absolute;left:0;right:0;bottom:0;padding:0 max(12px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:9px;pointer-events:none;opacity:0;transition:opacity .4s}
+#g.play #pads{opacity:1}
+#pads button{pointer-events:auto;height:70px;border-radius:20px;background:#13214bcc;border:2px solid #ffffff3d;display:grid;place-items:center;font-size:.72rem;line-height:1;padding:8px 0 7px;position:relative;overflow:hidden}
+#pads button:active{background:#2a3f7f}
+#pads svg{width:30px;height:30px;fill:#fff}
+#pHop{border-color:#9fd2ff99}#pPic{border-color:var(--gold)}#pPic svg{fill:var(--gold)}
+#cool{position:absolute;inset:auto 0 0 0;height:0;background:#0a1130b0}
+#g:not(.touch) #pads{display:none}
+#snd{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 84px);width:46px;height:46px;border-radius:50%;background:#13214bb8;display:grid;place-items:center;z-index:6}
+#snd svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#g:not(.touch) #snd{bottom:16px}
+#g.end #snd{display:none}
+#g:not(.play) #snd{bottom:auto;top:max(12px,env(safe-area-inset-top))}
+/* ---- start and finish */
+.ov{position:absolute;inset:0;z-index:5;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;display:flex;flex-direction:column;align-items:center;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+#start{justify-content:space-between;gap:10px;background:linear-gradient(#0a1130a8 0 12%,#0a113000 42%,#0a113000 52%,#0a1130e6 78%)}
+.by{display:flex;align-items:center;gap:9px;font-size:.86rem;text-shadow:0 1px 4px #000}
+.by img{width:34px;height:34px}
+#logo{width:min(560px,92vw,82vh);height:auto;filter:drop-shadow(0 8px 16px #0009)}
+.hd{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.sub{font-size:clamp(.92rem,3.9vw,1.2rem);max-width:36ch;text-wrap:balance;text-shadow:0 2px 6px #000}
+
+.sub2{font:400 clamp(.86rem,3.5vw,1.02rem)/1.3 var(--txt);color:#fff;font-weight:600;text-shadow:0 1px 3px #000,0 0 12px #0a1130,0 0 24px #0a1130;max-width:40ch;text-wrap:balance;margin-top:3px}
+.fine a{color:#22407c;white-space:nowrap}
+.ft{width:min(620px,100%);display:grid;grid-template-columns:auto 1fr;align-items:end;gap:4px 12px}
+.ft .pro{width:clamp(118px,31vw,190px);height:auto;margin-bottom:-6px;filter:drop-shadow(0 8px 12px #0008)}
+.how{display:grid;gap:7px;padding:0;list-style:none;font-size:clamp(.86rem,3.5vw,1rem);line-height:1.22}
+.how li{display:grid;grid-template-columns:30px 1fr;gap:9px;align-items:center}
+.how svg{width:30px;height:30px;fill:var(--gold)}
+.how span{font:400 1em/1.22 var(--txt);color:#dbe6ff}
+.cta{grid-column:1/-1;background:var(--red);border-radius:18px;min-height:60px;padding:14px 26px;font-size:1.25rem;box-shadow:0 6px 0 #8c1220,0 14px 26px #0007;transition:transform .1s,box-shadow .1s}
+.cta:active{transform:translateY(4px);box-shadow:0 2px 0 #8c1220}
+.cta:disabled{background:#4c5b86;box-shadow:0 6px 0 #2d385c;color:#dfe8ff}
+#g:not(.play) #hud button,#g:not(.play) #pads button{visibility:hidden}
+#call:not(.on){visibility:hidden}
+#over{justify-content:safe center;background:#0a1130b8}
+.card{width:min(480px,100%);background:#fbfaf5;color:#1d2a4a;border-radius:22px;padding:20px 20px 18px;box-shadow:0 26px 60px #000b;display:grid;gap:13px;position:relative}
+.card h2{font-size:1.75rem;line-height:1;color:var(--red)}
+.card .why{font:400 1rem/1.3 var(--txt);color:#44527a}
+.tot{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tot div{background:#e9eef9;border-radius:14px;padding:9px 13px 10px}
+.tot .lab{color:#51658c;text-shadow:none}
+.tot b{display:block;font-size:1.65rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.bill{list-style:none;padding:0;display:grid;gap:4px;font-size:.95rem}
+.bill li{display:flex;justify-content:space-between;gap:12px;font:400 .95rem/1.35 var(--txt);border-bottom:1px dashed #b9c4dd;padding-bottom:4px}
+.bill b{font-family:Mont,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}.bill .u{color:#c21f2c}.bill .d{color:#0d7d4b}
+.pics{display:flex;gap:9px;justify-content:center}
+.pics figure{background:#fff;padding:6px 6px 5px;box-shadow:0 3px 10px #1d2a4a44;font-size:.7rem;text-align:center;width:31%;line-height:1.1}
+.pics figure:nth-child(odd){rotate:-3deg}.pics figure:nth-child(even){rotate:2.4deg}
+.pics img{display:block;width:100%;aspect-ratio:1;margin-bottom:4px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btns button,.btns a{border-radius:15px;min-height:52px;padding:10px;display:grid;place-items:center;text-align:center;text-decoration:none;color:#fff;line-height:1.15}
+.btns .again{grid-column:1/-1;background:var(--red);font-size:1.15rem;box-shadow:0 5px 0 #8c1220}
+.btns .quote{background:#157f76}.btns .share{background:#22407c}
+.bd{border-radius:14px;background:#10274a;color:#fff;padding:12px 14px;display:grid;gap:10px;position:relative;overflow:hidden}
+.bd form{display:grid;gap:9px}.bd form b{font-size:1.02rem;color:var(--gold)}#bf:not([hidden])>b{font-size:1.25rem}
+.in{display:grid;grid-template-columns:auto 1fr;gap:9px}
+.bd input:not([type=checkbox]),.bd select{font:700 1.05rem Mont,var(--txt);color:#10274a;background:#fff;border:0;border-radius:11px;padding:11px 12px;min-height:48px;width:100%;user-select:text;-webkit-user-select:text}
+#bi{width:6.2ch;font-size:1.7rem;letter-spacing:.14em;text-align:center;text-transform:uppercase;padding:4px 0 4px .14em}#bi::placeholder{color:#b9c4dd}
+.nk{display:grid;grid-template-columns:auto 1fr 1.25fr;gap:9px;align-items:center}.nk select{padding:11px 6px!important}
+.bd #ns{background:#22407c;font-size:.95rem;line-height:1.15}#bl small{font:400 .84rem var(--txt);letter-spacing:0;opacity:.92}
+.bd form button{background:var(--red);border-radius:12px;min-height:48px;padding:10px 14px}.bd button:disabled{opacity:.6}
+#by1,#by2{display:grid;gap:8px}
+.ck{display:grid;grid-template-columns:26px 1fr;gap:10px;font:400 .9rem/1.35 var(--txt);align-items:start}.ck input{width:24px;height:24px;margin:0;accent-color:#e3303b}
+.sm{font:400 .8rem/1.35 var(--txt);color:#c9d8f7}.sm a{color:#fff}
+#bt:empty{display:none}#bt{font:400 .95rem/1.35 var(--txt);color:#ffe7a6}
+#bd summary{cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:10px;list-style:none}#bd summary::-webkit-details-marker{display:none}
+#bd summary small{font:400 .85rem var(--txt);color:#c9d8f7}#bd summary b::after{content:"";display:inline-block;width:7px;height:7px;border:solid var(--gold);border-width:0 3px 3px 0;margin-left:9px;transform:translateY(-3px) rotate(45deg)}#bd[open] summary b::after{transform:rotate(-135deg)}
+#bl{margin:9px 0 6px;padding:0;list-style:none;counter-reset:n;display:grid;gap:2px}
+#bl li{counter-increment:n;display:grid;grid-template-columns:2.1em 1fr auto;padding:5px 9px;border-radius:8px;font-variant-numeric:tabular-nums}#bl li::before{content:counter(n);color:#9fb6e6}
+#bl li:nth-child(odd){background:#ffffff12}#bl .me{background:#ffcf4a!important;color:#10274a}#bl .me::before{color:#10274a}#bl b{letter-spacing:.12em}
+.le{border-radius:14px;background:#e3f5ee;padding:12px 14px;display:grid;gap:9px}.le>b{color:#0b5f43;font-size:1.05rem}.le ul{list-style:none;padding:0;display:grid;gap:9px}
+.le li{display:grid;grid-template-columns:26px 1fr;gap:10px;font:400 .95rem/1.35 var(--txt)}.le li b{font-family:Mont,sans-serif}.le svg{width:26px;height:26px;fill:#157f76}.le a{color:#0b5f43;font:400 .85rem var(--txt);padding:6px 0}
+.spon{display:flex;align-items:center;gap:11px;padding:10px 13px;border-radius:14px;background:#fff1c9;color:#1d2a4a;text-decoration:none;line-height:1.2;min-height:52px}
+.spon>span:nth-child(2){flex:1}.spon b,.spon small{display:block}.spon small{font:400 .8rem/1.3 var(--txt);color:#5a5030;margin-top:1px}
+.spon svg{fill:none;stroke:#8a6a12;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.logos{display:flex}.logos:empty{display:none}.logos img{width:38px;height:38px;object-fit:contain;background:#fff;border-radius:50%;padding:4px;border:2px solid #fff1c9;margin-left:-12px}.logos img:first-child{margin-left:0}
+.by .with{color:var(--gold)}
+@media (max-width:560px),(max-height:480px){.by:has(.with){display:grid;grid-template-columns:auto auto;column-gap:9px;line-height:1.2;padding-inline:44px}.by:has(.with) img{grid-row:1/3}.by .with{font-size:1.02rem;grid-column:2}}
+.fine{font:400 .78rem/1.35 var(--txt);color:#5b688b;text-align:center}
+@media (min-aspect-ratio:6/5) and (min-width:760px){#start{align-items:flex-start;padding:min(4vh,34px) 5vw;background:linear-gradient(90deg,#0a1130f0 0 22%,#0a1130a8 42%,#0a113000 62%)}
+ .hd,.ft{width:min(43vw,590px)}.hd{align-items:center}#logo{width:min(43vw,590px,78vh)}.ft .pro{width:clamp(120px,24vh,190px)}}
+@media (max-height:640px){#logo{width:min(430px,70vh)}.ft .pro{width:104px}.how{gap:4px}.sub{font-size:.95rem}}
+@media (max-height:480px){#start{align-items:flex-start;padding-block:8px;background:linear-gradient(90deg,#0a1130f0 0 30%,#0a1130a8 48%,#0a113000 68%)}.hd,.ft{width:min(52vw,460px)}#logo{width:min(40vw,50vh,300px)}.sub{display:none}.sub2{font-size:.84rem;margin-top:2px}#over .card{width:min(620px,100%);padding:12px 16px;gap:8px}.card h2{font-size:1.4rem}.card .why{font-size:.88rem}#big{top:46%;left:38%;font-size:1.8rem}.pol{left:auto;right:max(12px,env(safe-area-inset-right));top:calc(max(12px,env(safe-area-inset-top)) + 84px);animation-name:polr}.ft .pro{width:76px}.how{gap:3px;font-size:.76rem}.how li{grid-template-columns:20px 1fr;gap:6px}.how svg{width:20px;height:20px}.cta{min-height:46px;padding:8px;font-size:1.05rem}#g.touch #pads button{height:54px}}
+@media (prefers-reduced-motion:reduce){#call.on,.br{animation:none}}
+</style>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 2a2 2 0 0 1 2 2.1A7 7 0 0 1 19 11v4l2 3H3l2-3v-4a7 7 0 0 1 5-6.9A2 2 0 0 1 12 2zM9.3 19.5h5.4a2.7 2.7 0 0 1-5.4 0z"/></symbol>
+<symbol id="i-pic" viewBox="0 0 24 24"><rect x="3.5" y="2.5" width="17" height="19" rx="1.6"/><path d="M6 5h12v11H6z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 1.8 20.5 5v6.4c0 5-3.500 9-8.500 10.800C7 20.400 3.500 16.400 3.500 11.400V5zm-1.300 14.300 6-6.300-1.700-1.700-4.300 4.600-2-2L7 12.400z"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M15.500 3.500 6.500 12l9 8.500V3.500z"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M8.500 3.500v17l9-8.500z"/></symbol>
+<symbol id="i-steer" viewBox="0 0 24 24"><path d="M9.500 5 2 12l7.500 7zM14.500 5v14L22 12z"/></symbol>
+<symbol id="i-hop" viewBox="0 0 24 24"><path d="M12 2.500 20 11h-4.600v5.500H8.600V11H4zM5 19h14v2.500H5z"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8.500 4h7l1.600 2.500H20A2.500 2.500 0 0 1 22.500 9v9A2.500 2.500 0 0 1 20 20.500H4A2.500 2.500 0 0 1 1.500 18V9A2.500 2.500 0 0 1 4 6.500h2.900zM12 8.500a4.700 4.700 0 1 0 0 9.400 4.700 4.700 0 0 0 0-9.400zm0 2.200a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z"/></symbol>
+<symbol id="i-dent" viewBox="0 0 24 24"><path d="M12 1.500l2.300 5.300 5.400-2-2 5.400 5.300 2.300-5.300 2.300 2 5.400-5.400-2L12 23.500l-2.300-5.300-5.400 2 2-5.400L1 12.500l5.300-2.300-2-5.400 5.400 2z"/></symbol>
+</defs></svg>
+<div id="g">
+  <canvas id="c" aria-label="Santa Claims: a snowy night street seen from behind Santa's sleigh"></canvas>
+  <div id="pins" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div>
+  <div id="frost"></div>
+  <div id="hud">
+    <div class="top">
+      <div><span class="lab">Score</span><div id="score">0</div></div>
+      <div id="rate"><span class="lab">Sleigh rate</span><b id="rv">$50</b><small>/mo</small></div>
+      <div class="right"><div class="row" id="dents"><svg><use href="#i-bell"/></svg><svg><use href="#i-bell"/></svg><svg><use href="#i-bell"/></svg></div>
+        <div class="row" id="shots"><svg><use href="#i-pic"/></svg><svg><use href="#i-pic"/></svg><svg><use href="#i-pic"/></svg></div>
+        <div id="sh" hidden><svg width="22" height="22"><use href="#i-shield"/></svg><span></span></div></div>
+    </div>
+    <div id="msg" role="status"><img src="img/pro-face.png" alt=""><div><i>Your Insurance Pro</i><span></span></div></div>
+    <div id="big"></div>
+    <div id="call"><span class="lab">Incoming call</span><b></b><button id="ans">Answer</button><button id="ign">Let it ring</button></div>
+  </div>
+  <div id="pads"><button id="pL" aria-label="Steer left"><svg><use href="#i-left"/></svg></button><button id="pHop" aria-label="Hop"><svg><use href="#i-hop"/></svg>Hop<span id="cool"></span></button><button id="pPic" aria-label="Take a photo"><svg><use href="#i-cam"/></svg>Photo</button><button id="pR" aria-label="Steer right"><svg><use href="#i-right"/></svg></button></div>
+  <div id="flash"></div>
+  <button id="snd" aria-label="Sound on or off" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18.300 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+  <div id="start" class="ov">
+    <div class="hd">
+      <div class="by"><img src="img/emblem.png" alt="">Your Insurance Pro presents</div>
+      <h1 style="line-height:0"><img id="logo" src="img/title.webp" width="1200" height="620" alt="Santa Claims"></h1>
+      <p class="sub">It snowed in Clay County, Florida. Nobody knows how to drive in it.</p>
+      <p class="sub2">Learn safe driving and how insurance works while you play.</p>
+    </div>
+    <div class="ft">
+      <img class="pro" src="img/pro-play.webp" alt="The Pro, your insurance agent, in a Santa hat with a game controller">
+      <ul class="how">
+        <li><svg><use href="#i-steer"/></svg><div>Steer <span id="h1">with the arrow keys</span></div></li>
+        <li><svg><use href="#i-hop"/></svg><div>Hop over trouble <span id="h2">with the up arrow</span></div></li>
+        <li><svg><use href="#i-cam"/></svg><div>Photograph elves faking it <span id="h3">with a click or Space</span></div></li>
+        <li><svg><use href="#i-dent"/></svg><div>Dents raise your rate. <span>Three and it's a claim</span></div></li>
+      </ul>
+      <button class="cta" id="go" disabled>Hitching up the reindeer</button>
+    </div>
+  </div>
+  <div id="over" class="ov" hidden>
+    <div class="card" role="dialog" aria-labelledby="oh">
+      <div><h2 id="oh">Claim filed!</h2><p class="why" id="ow"></p></div>
+      <div class="tot"><div><span class="lab">Score</span><b id="os">0</b><span class="lab" id="ob"></span></div><div><span class="lab">Sleigh rate</span><b id="or">$50/mo</b><span class="lab">Started at $50</span></div></div>
+      <section class="bd" aria-labelledby="bh2">
+        <form id="bf" hidden><b id="bh">You made Santa's top 10!</b><div class="in"><input id="bi" aria-label="Your initials, up to three letters" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC"><button type="button" id="ns">Shuffle my Santa name</button></div>
+          <div class="nk"><span>the</span><select id="n1" aria-label="First half of your Santa name"></select><select id="n2" aria-label="Second half of your Santa name"></select></div><button id="bn">Put me on the board</button></form>
+        <form id="be" hidden novalidate>
+          <div id="by1"><label for="yr"><b>One more thing. What year were you born?</b></label><select id="yr"><option value="">Pick a year</option></select></div>
+          <div id="by2" hidden><label for="em"><b>Your email</b></label><input id="em" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
+            <label class="ck"><input id="ok" type="checkbox"><span id="okt">Yes, email me the Oakleaf Pop-Up newsletter, game updates and offers from Florida Pop-Up and Your Insurance Pro. I can unsubscribe any time.</span></label>
+            <input id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-999px;width:1px;opacity:0">
+            <button id="bg">Put me on the scoreboard</button><p class="sm">No purchase necessary. Just for fun, no prize. We never show your email. <a href="../privacy.html" target="_blank" rel="noopener">Privacy</a></p></div>
+        </form>
+        <p id="bt" role="status"></p>
+        <details id="bd"><summary id="bh2"><b>Santa's top 10</b><small id="bs"></small></summary><ol id="bl"></ol><p id="bp" class="sm" hidden></p></details>
+      </section>
+      <section class="le" aria-labelledby="lh"><b id="lh">What you learned tonight</b><ul id="le"></ul><a href="learn.html">See every lesson and where it comes from</a></section>
+      <div class="pics" id="op" hidden></div>
+      <ul class="bill" id="ol"></ul>
+      <div class="btns"><button class="again" id="ag">Drive again</button><a class="quote" id="qt" href="../quote.html?from=santa">Get a free real quote</a><button class="share" id="shr">Challenge a friend</button></div>
+      <a class="spon" id="spon" href="sponsors.html"><span class="logos"></span><span><b>Meet our sponsors</b><small></small></span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 4.500 16 12l-7.500 7.500"/></svg></a>
+      <p class="fine">Santa's rate is pretend. Yours is not: call or text Your Insurance Pro at <a href="tel:+19045673776">(904)&nbsp;567&#8209;3776</a>. <span id="lic">Licensed in FL, CT, GA, LA, MS and VA.</span></p>
+    </div>
+  </div>
+</div>
+<script>window.yipHoldBanner=1</script><!-- kids play this: no cookie notice here, only cookie-free counts -->
+<script>addEventListener('error',function(e){var b=document.getElementById('go');if(b&&b.disabled&&e.filename&&/game\.js/.test(e.filename))b.textContent='This browser could not start the game. Try Safari or Chrome.'})</script>
+<script src="game.js"></script>
+<script src="../assets/analytics.js" defer></script>
+</body></html>

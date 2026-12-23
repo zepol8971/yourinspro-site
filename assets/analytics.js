@@ -16,7 +16,7 @@
   function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
 
-  if (CF_TOKEN.indexOf("__") !== 0) {
+  if (CF_TOKEN.indexOf("__") !== 0 && /(^|\.)yourinspro\.com$/.test(location.hostname)) {   // real site only, so test copies never count
     add("https://static.cloudflareinsights.com/beacon.min.js", { "data-cf-beacon": JSON.stringify({ token: CF_TOKEN }) });
   }
 
@@ -78,7 +78,7 @@
   function start() {
     var c = get();
     if (c === "yes") loadGA();
-    else if (c !== "no" && GA_ID.indexOf("G-") === 0) banner();
+    else if (c !== "no" && GA_ID.indexOf("G-") === 0 && !window.yipHoldBanner) banner();   // a game page can hold the notice until the first run ends
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

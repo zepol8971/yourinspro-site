@@ -1,0 +1,19 @@
+{
+ "how": "One block per paying sponsor in 'sponsors'. spot = sign, shop, town or main. where = for a shop: cocoa, toys or books; for a town: Oakleaf, Orange Park, Middleburg, Fleming Island, Green Cove or Jax Beach. name = big words. line = small words (| starts a new line). foot = words in the bar at the bottom of the sign. link = web page (https). phone = optional. picture = a file inside img/ (square works best). color, color2 = sign background. from, until = YYYY-MM-DD; the spot turns itself on and off.",
+ "sponsors": [],
+ "example": {
+  "name": "Business name",
+  "line": "What they do|Where they are",
+  "about": "One or two sentences for the sponsor page.",
+  "foot": "theirsite.com",
+  "link": "https://theirsite.com",
+  "phone": "904-555-0100",
+  "picture": "sponsor-logo.png",
+  "color": "#7a1f1f",
+  "color2": "#3c0d0d",
+  "spot": "shop",
+  "where": "cocoa",
+  "from": "2026-12-26",
+  "until": "2027-01-25"
+ }
+}
