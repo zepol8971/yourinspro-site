@@ -143,7 +143,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .bd #ns{background:#22407c;font-size:.95rem;line-height:1.15}#bl small{font:400 .84rem var(--txt);letter-spacing:0;opacity:.92}
 .bd form button{background:var(--red);border-radius:12px;min-height:48px;padding:10px 14px}.bd button:disabled{opacity:.6}
 #by1,#by2{display:grid;gap:8px}
-.ck{display:grid;grid-template-columns:26px 1fr;gap:10px;font:400 .9rem/1.35 var(--txt);align-items:start}.ck input{width:24px;height:24px;margin:0;accent-color:#e3303b}
+.ck{display:grid;grid-template-columns:34px 1fr;gap:11px;font:400 .9rem/1.35 var(--txt);align-items:center;padding:10px 11px;border-radius:12px;box-shadow:inset 0 0 0 2px #6f8cc9;cursor:pointer}
+.ck input{appearance:none;-webkit-appearance:none;width:34px;height:34px;margin:0;background:#fff;border:3px solid var(--gold);border-radius:9px;cursor:pointer}.ck input:checked{background:#157f76 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l5 5 9-11'/%3E%3C/svg%3E") center/80% no-repeat;border-color:#fff}
+.ck.no{box-shadow:inset 0 0 0 3px var(--gold);animation:nope .38s}@keyframes nope{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+#bm{margin:0;font:700 1rem/1.3 Mont,var(--txt);color:#10274a;background:var(--gold);border-radius:10px;padding:9px 12px}
 .sm{font:400 .8rem/1.35 var(--txt);color:#c9d8f7}.sm a{color:#fff}
 #bt:empty{display:none}#bt{font:400 .95rem/1.35 var(--txt);color:#ffe7a6}
 #bd summary{cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:10px;list-style:none}#bd summary::-webkit-details-marker{display:none}
@@ -225,8 +228,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
         <form id="be" hidden novalidate>
           <div id="by1"><label for="yr"><b>One more thing. What year were you born?</b></label><select id="yr"><option value="">Pick a year</option></select></div>
           <div id="by2" hidden><label for="em"><b>Your email</b></label><input id="em" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
-            <label class="ck"><input id="ok" type="checkbox"><span id="okt">Yes, email me the Oakleaf Pop-Up newsletter, game updates and offers from Florida Pop-Up and Your Insurance Pro. I can unsubscribe any time.</span></label>
-            <input id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-999px;width:1px;opacity:0">
+            <label class="ck"><input id="ok" type="checkbox"><span id="okt">Yes, share my email with Florida Pop-Up and Your Insurance Pro, and send me the Oakleaf Pop-Up newsletter, game updates and offers from both. I can unsubscribe any time.</span></label>
+            <p id="bm" role="alert" hidden></p>
             <button id="bg">Put me on the scoreboard</button><p class="sm">No purchase necessary. Just for fun, no prize. We never show your email. <a href="../privacy.html" target="_blank" rel="noopener">Privacy</a></p></div>
         </form>
         <p id="bt" role="status"></p>
