@@ -146,7 +146,7 @@ if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.protot
 const ADS={}, AT=2048;let SHEET,SPON=[],LEDV=0,SH=2048;const spot=(k,w)=>SPON.find(o=>o.spot==k&&(w==null||String(o.where).toLowerCase()==String(w).toLowerCase()));
 const roadSign=o=>{const r=o.im?o.im.width/o.im.height:2.8,n=r>3?'Sign_Long':r<1.8?'Sign_Tall':'Sign_Town';return MESH[n]?n:'Sign_Town'};
 function buildSigns(img){// tall enough for every sponsor; squeezed if the phone cannot hold it
- const AH=SH=Math.ceil((Math.ceil((11+SPON.length)/3)*306+1300)/512)*512,TH=Math.min(AH,gl.getParameter(gl.MAX_TEXTURE_SIZE)),shopName=(k,t)=>{const o=spot('shop',k);return o?o.name.toUpperCase():t};const a=document.createElement('canvas');a.width=AT;a.height=TH;const x=a.getContext('2d');x.scale(1,TH/AH);let cx=0,cy=0,rh=0;x.textBaseline='middle';
+ const AH=SH=Math.ceil((Math.ceil((23+SPON.length)/3)*306+1300)/512)*512,TH=Math.min(AH,gl.getParameter(gl.MAX_TEXTURE_SIZE)),shopName=(k,t)=>{const o=spot('shop',k);return o?o.name.toUpperCase():t};const a=document.createElement('canvas');a.width=AT;a.height=TH;const x=a.getContext('2d');if(REC)window.SHEETCV=a;x.scale(1,TH/AH);let cx=0,cy=0,rh=0;x.textBaseline='middle';
  const F=(s,w=700)=>`${w} ${s}px Mont,"Avenir Next",Arial,sans-serif`, rr=(X,Y,w,h,r)=>{x.beginPath();x.roundRect(X,Y,w,h,r)};
  const slot=(k,w,h,f)=>{if(cx+w>AT){cx=0;cy+=rh+4;rh=0}x.save();x.translate(cx,cy);x.beginPath();x.rect(0,0,w,h);x.clip();f(w,h);x.restore();ADS[k]=[(cx+1)/AT,(cy+1)/AH,(cx+w-1)/AT,(cy+h-1)/AH];cx+=w+4;rh=Math.max(rh,h)};
  const fit=(t,X,Y,s,mw,al='left',c='#fff')=>{x.textAlign=al;x.fillStyle=c;x.font=F(s);const m=x.measureText(t).width;if(m>mw){s*=mw/m;x.font=F(s)}x.fillText(t,X,Y);return s};
@@ -155,14 +155,33 @@ function buildSigns(img){// tall enough for every sponsor; squeezed if the phone
   if(im&&im!==SPAD)pro(im,w,h,1.42);const mw=im?w-250:w-60;let y=opt.y||62;for(const[t,s,c,g2]of lines){fit(t,30,y,s,mw,'left',c||'#fff');y+=s*(g2||1.12)}
   x.fillStyle=opt.bar||'#ffcf4a';x.fillRect(0,h-62,w,62);if(im){x.save();x.beginPath();x.rect(0,h-62,w,62);x.clip();x.restore()}fit(opt.foot||'YourInsPro.com   (904) 567-3776',30,h-30,34,w-60,'left',opt.fc||'#10274a')});
  const N=['#16366a','#0b1f42'],TL=['#1b8f86','#0f5f5c'],RD=['#d22b39','#8d1221'],PU=['#5b35a8','#2f1a6b'];
- board('b0',N,[['Dented your',54],['sleigh?',72,'#ffcf4a']],img.up);
- board('b1',RD,[['Elves fib.',62],['Photos',62,'#ffe39a',1.05],["don't.",62,'#ffe39a']],img.play);
- board('b2',N,[['Roof older',62],['than Santa?',62,'#ffcf4a'],['Let\u2019s talk.',38]],img.phone);
- board('b3',PU,[['Florida Pop-Up',74,'#ffcf4a',1.2],['Markets, vendors',44],['and good times',44]],null,{foot:'oakleafpopup.com',bar:'#ff8ab0'});
- board('b4',TL,[['8 reindeer',60],['on the roof?',60,'#ffe39a'],['Ask about home insurance',30]],img.arms);
- board('b5',N,[['Veteran owned.',64],['Santa tested.',64,'#ffcf4a'],['Clay County, Florida',36]],null);
- board('b6',RD,[['Snow in Florida?',66,'#ffe39a',1.2],['We have heard',46],['weirder claims.',46]],null);
- board('b7',TL,[['Dashing through',58],['the snow?',58,'#ffe39a'],['Bundle up. Home + auto.',34]],img.up);
+ // our two logos, and clean jokes until the billboards are sold (Jose, 12/23)
+ const logo=(k,c1,c2,f)=>slot(k,676,302,(w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,c1);g.addColorStop(1,c2);x.fillStyle=g;x.fillRect(0,0,w,h);f(w,h)});
+ logo('b5',N[0],N[1],(w,h)=>{const e=img.em;if(e)x.drawImage(e,30,46,210,210*e.height/e.width);fit('YOUR',264,86,84,384);fit('INSURANCE',264,160,84,384,'left','#ffcf4a');fit('PRO',264,234,84,384)});
+ logo('b3','#0c3a44','#06232b',(w,h)=>{const e=img.fp;if(e)x.drawImage(e,22,30,242,242);fit('FLORIDA',278,112,92,372);fit('POP-UP',278,204,92,372,'left','#ff9d3c')});
+ const PIC='milk neck fine okay claim saw honk mom sale steve beans fly man palm gator cookie'.split(' '),
+ meme=(k,bg,lines,pic,o={})=>slot(k,676,302,(w,h)=>{const e=pic&&img.memes,W=e?w-270:w;x.fillStyle=bg;x.fillRect(0,0,w,h);if(o.edge){x.strokeStyle=o.edge;x.lineWidth=8;rr(12,12,w-24,h-24,22);x.stroke()}
+  if(e){const i=PIC.indexOf(pic);x.save();x.beginPath();x.moveTo(W+26,0);x.lineTo(w,0);x.lineTo(w,h);x.lineTo(W-6,h);x.closePath();x.clip();x.drawImage(e,i%4*270,(i>>2)*302,270,302,w-282,0,282,302);if(o.over)o.over(w,h);x.restore();x.strokeStyle=o.line||'#fff';x.lineWidth=7;x.beginPath();x.moveTo(W+26,-4);x.lineTo(W-6,h+4);x.stroke()}
+  const mw=W-(e?34:70);let H=0;x.textBaseline='middle';const L=lines.map(([t,s,c,g])=>{x.font=F(s);const q=x.measureText(t).width,z=q>mw?s*mw/q:s,l=z*(g||1.1);H+=l;return[t,z,c,l]});let y=(h-H)/2;for(const[t,z,c,l]of L){fit(t,e?26:w/2,y+l/2+2,z,mw,e?'left':'center',c||'#fff');y+=l}});
+ const GO='#ffcf4a',K='#17130a';
+ meme('m0','#17397a',[['That elf',78],['needs',78],['some milk.',78,GO]],'milk',{over:(w,h)=>{x.fillStyle='#ffffffee';x.beginPath();x.moveTo(w-92,h-128);x.lineTo(w-26,h-128);x.lineTo(w-34,h-20);x.lineTo(w-84,h-20);x.closePath();x.fill();x.fillStyle='#bfe3ff';x.fillRect(w-91,h-128,64,18);x.strokeStyle='#8fb9dd';x.lineWidth=4;x.stroke()}});
+ meme('m1','#f7f4ea',[['Nobody:',50,K,1.25],['Elves:',50,K,1.2],['OW, MY',84,'#c01826',1.02],['NECK!',84,'#c01826']],'neck',{line:'#c01826'});
+ meme('m2','#5b2a9e',[['Plot twist:',58,GO,1.3],['the elf',76],['was fine.',76]],'fine');
+ meme('m3','#a3580a',[["World's",78],['okayest',84,'#fff0b8'],['elf.',78]],'okay');
+ meme('m4','#0d3b52',[['How it started:',42,'#8fe3ff',1.2],['sleigh ride',62,'#fff',1.3],["How it's going:",42,'#8fe3ff',1.2],['insurance claim',62,GO]],'claim');
+ meme('m5','#b01c2b',[['Santa',100],['saw that.',100,'#ffe39a']],'saw');
+ slot('m6',676,302,(w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);x.fillStyle='#0b7a45';x.fillRect(0,0,w,70);fit('NORTH POLE SAFETY',w/2,38,48,w-50,'center');x.fillStyle='#111';rr(34,96,180,180,18);x.fill();fit('0',124,192,170,150,'center','#ffd23c');fit('days since our',240,142,62,410,'left',K);fit('last elf incident',240,220,62,410,'left',K)});
+ meme('m7','#111',[['HURT',118,'#ffd400',1],['in a snowball fight?',44,'#fff',1.35],['Call your mom.',60,'#ffd400']],'mom',{line:'#ffd400'});
+ meme('m8','#0a4fa8',[['RESTROOMS',84],['62 MILES',84],['Hold it, Santa.',52,'#ffe39a',1.2]],null,{edge:'#fff'});
+ meme('m9','#1c6b3a',[['FOR SALE',80,'#ffe39a',1.15],['Sled. Slightly',52],['dented.',52],["Don't ask.",62,'#ffe39a',1.2]],'sale');
+ meme('m10','#fff6dc',[['LOST',112,'#c01826',1],['One reindeer.',54,K],['Answers to Steve.',54,K]],'steve',{line:'#c01826'});
+ meme('m11','#ff9a1f',[['KEEP BACK',76,K],['200 FEET',76,K],['Reindeer had beans.',46,K,1.4]],'beans',{line:K});
+ meme('m12','#b01c2b',[['Honk if you',64],['believe in',64],['Santa.',96,'#ffe39a']],'honk');
+ meme('m13','#fff',[['BREAKING NEWS',50,'#c01826',1.35],['Florida Man',62,K],['sees snow. Buys',50,K],['all the bread.',50,K]],'man',{line:'#c01826'});
+ meme('m14','#0b6b53',[['Welcome to',56],['FLORIDA',92,GO],['Please ignore',50],['the snow.',50]],'palm');
+ meme('m15','#ffd23c',[['GATOR',96,K,1],['CROSSING',78,K],["He's cold too.",52,K,1.35]],'gator',{line:K});
+ meme('m16','#1f56b0',[["Reindeer",74],["don't text",74,GO],['and fly.',74]],'fly');
+ meme('m17','#7a3e12',[['Slow down.',70,'#ffe39a',1.25],['The cookies',62],['will wait.',62]],'cookie');
  const safe={foot:"Santa's driving tip",bar:'#8fe3ff'};
  board('d0',PU,[['Too close!',76,'#ffe39a',1.15],['Stay 4 seconds behind',46],['the car ahead.',46]],null,safe);
  board('d1',N,[['Let it ring.',76,'#ffe39a',1.15],['No text is worth',46],['a crash.',46]],null,safe);
@@ -233,7 +252,7 @@ function build(z0){const z=z0-15,i=chunk++,zi=Math.floor(i/40),Z=ZONES[zi%ZONES.
  for(const s of[-1,1]){const c=s<0?'l':'r';while(cur[c]>z0-30){let n,o={},w;const q=rand(),bz=cur[c];
    if(s>0&&bz<0){const h=Math.floor(-bz/600),into=-bz-h*600;if(cur.ts!=h&&into>=(h%2?0:h?6:110)){cur.ts=h;place('Sign_Town',24.6,bz-9,face('Sign_Town')-.3,1.3,{sign:'t'+ZONES[(h>>1)%ZONES.length].k});cur.r-=25;continue}}
    {const zn=Math.floor(-bz/1200);if(cur['z'+c]!=zn){cur['z'+c]=zn;cur['o'+c]=0}const L=zn%ZONES.length==0?OAK[c][cur['o'+c]]:null;if(L&&-bz-zn*1200>=L[0]){cur['o'+c]++;const M=MESH[L[1]];if(M){const big=M.size[0]>20,sg=/TC_Sign|GolfCart|SchoolBus/.test(L[1]),W_=M.size[0]+(big?6:9);place(L[1],s*(CFG.front+(sg?4:M.size[2]/2)),bz-W_/2,sg?(M.a.Sign?face(L[1]):Math.PI)-s*.5:s*(Math.PI/2+.42),1,L[2]?{sign:L[2]}:{});cur[c]-=W_;continue}}}
-   if(bz<cur.ad&&rand()<.8){cur.ad=bz-rnd(135,190);const ad=AD.length?AD[adN++%AD.length]:'b0',sp=ad[0]=='s'&&SPON[ad.slice(1)],sm=sp&&(sp.spot||'sign')=='sign';/* Street Sign = a road sign on two posts; Shop, Town and Main sponsors get the big billboard */if(sm){const n=sp.mesh||'Sign_Town';place(n,s*(n=='Sign_Tall'?20.8:n=='Sign_Long'?22.6:21.9),bz-17,face(n)-s*.3,.67,{sign:ad})}else place('Billboard',s*CFG.ad,bz-9,face('Billboard')-s*.42,1,{sign:ad});cur[c]-=24;continue}
+   if(bz<cur.ad&&rand()<.8){cur.ad=bz-rnd(135,190);const ad=AD.length?AD[adN++%AD.length]:'b5',sp=ad[0]=='s'&&SPON[ad.slice(1)],sm=sp&&(sp.spot||'sign')=='sign';/* Street Sign = a road sign on two posts; Shop, Town and Main sponsors get the big billboard */if(sm){const n=sp.mesh||'Sign_Town';place(n,s*(n=='Sign_Tall'?20.8:n=='Sign_Long'?22.6:21.9),bz-17,face(n)-s*.3,.67,{sign:ad})}else place('Billboard',s*CFG.ad,bz-9,face('Billboard')-s*.42,1,{sign:ad});cur[c]-=24;continue}
    if(q<.60){const st=i<2&&s>0?STORES[0]:STORES[(storeN++*3+(zi))%STORES.length];n=st[0];o.sign=st[1];const M=MESH[n];if(!M){cur[c]-=10;continue}w=M.size[0]+5;
      place(n,s*(CFG.front+M.size[2]/2),bz-w/2,s*(Math.PI/2+.42),1,o);
      if(rand()<.5)place('Pine_Lit',s*(CFG.front+1),bz-w+1,rnd(0,6),rnd(.7,.95))}
@@ -241,9 +260,11 @@ function build(z0){const z=z0-15,i=chunk++,zi=Math.floor(i/40),Z=ZONES[zi%ZONES.
      if(rand()<.6)place('Pine_Snow',s*(CFG.front+rnd(17,30)),bz-w/2,rnd(0,6),rnd(1,1.5))}
    cur[c]-=w}}}
 const face=n=>MESH[n]&&MESH[n].a.Sign&&Math.abs(MESH[n].a.Sign[2])>90?0:Math.PI;
-const AD=[], OWN=['b0','b1','b6','b2','b3','b4','b5','b7'], TIPS=['d0','d1','d2'];
+const AD=[], JOKES=[...Array(18).keys()].map(i=>'m'+i), TIPS=['d0','d1','d2'];
 // a new shuffled deck every drive: tips, ours and every sponsor get fair turns
-function deal(){const mix=a=>{a=a.slice();for(let i=a.length;i>1;){const k=rand()*i--|0;[a[i],a[k]]=[a[k],a[i]]}return a};const S_=mix(SPON.map((o,i)=>'s'+i)),B=mix(OWN),D=mix(TIPS);AD.length=0;const m=S_.length,n=Math.max(8,m),every=m>16?3:m>8?2:1;let own=0;for(let i=0;i<n;i++){if(m)AD.push(S_[i%m]);if(i%every==every-1||!m){AD.push(own%4==1?D[(own>>2)%D.length]:B[own%B.length]);own++}}adN=0;
+function deal(){const mix=a=>{a=a.slice();for(let i=a.length;i>1;){const k=rand()*i--|0;[a[i],a[k]]=[a[k],a[i]]}return a};const S_=mix(SPON.map((o,i)=>'s'+i)),B=mix(JOKES),D=mix(TIPS),m=S_.length,per=m>16?1/3:m>8?.5:m>3?1:2;AD.length=0;let own=0,b=0,acc=0;
+ // every sponsor shows the same number of times; between them: jokes, our logo and the driving tips
+ const next=()=>AD.push(own%5==1?D[(own/5|0)%3]:own%10==3?'b5':own%20==8?'b3':B[b++%B.length])&&own++;if(!m)for(let i=0;i<24;i++)next();else for(let c=0,n=Math.max(1,Math.ceil(24/per/m));c<n;c++)for(const k of S_){AD.push(k);for(acc+=per;acc>.99;acc--)next()}adN=0;
  // Oakleaf is always first; the other towns come in a new order every drive so every town sign gets its turn
  if(!REC){const t=mix(ZONES.slice(1));for(let i=0;i<t.length;i++)ZONES[i+1]=t[i]}}
 const PROPS=['Palm_Lit','Palm_Lit','Snowman','Flamingo','Pine_Lit','Pine_Snow','Gator','Mailbox','Gift_A','Gift_B'];
@@ -532,9 +553,9 @@ function step(dt){if(slowT>0){slowT-=dt;if(slowT<=0)slow=1}const g=dt*(slowT>0?s
 function loop(t){requestAnimationFrame(loop);const ms_=last?t-last:16;last=t;if(ms_>400)return;step(Math.min(.05,ms_/1000));
  frames++;slowF=slowF*.97+ms_*.03;if(frames>150&&slowF>21.5&&!(slowF>30.5&&slowF<36)&&!Q.has('hq')){frames=0;slowF=16;if(maxD>1.01)maxD=Math.max(1,maxD-.3);else if(ms>2){ms=2;W=0}else if(maxD>.75)maxD-=.12;else bloom=false}}
 async function load(){const im=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s});
- const[k,m,p,up,phone,arms,play]=await Promise.all([fetch('kit.glb').then(r=>r.ok?r.arrayBuffer():null).catch(()=>null),fetch('kit.json').then(r=>r.ok?r.json():null).catch(()=>null),im('palette.png'),im('img/pro-up.webp'),im('img/pro-phone.webp'),im('img/pro-arms.webp'),im('img/pro-play.webp'),document.fonts?document.fonts.load('700 40px Mont').catch(()=>0):0]);
+ const[k,m,p,up,phone,arms,play,em,fp,memes]=await Promise.all([fetch('kit.glb').then(r=>r.ok?r.arrayBuffer():null).catch(()=>null),fetch('kit.json').then(r=>r.ok?r.json():null).catch(()=>null),im('palette.png'),im('img/pro-up.webp'),im('img/pro-phone.webp'),im('img/pro-arms.webp'),im('img/pro-play.webp'),im('img/emblem.png'),im('img/flpu.webp'),im('img/memes.webp'),document.fonts?document.fonts.load('700 40px Mont').catch(()=>0):0]);
  if(k)loadKit(k,m.meshes||m);else if(window.fakeKit)window.fakeKit();else{$('go').textContent='The sleigh got stuck. Please reload.';return}
- palT=tex(p,true,0);gl.bindTexture(gl.TEXTURE_2D,palT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);{try{const today=new Date().toLocaleDateString('en-CA'),live=o=>o&&o.name&&(!o.from||o.from<=today)&&(!o.until||today<=o.until),rank={main:0,town:1,shop:2,sign:3};SPON=((await(await fetch('sponsors.json')).json()).sponsors||[]).filter(live).sort((a,b)=>(rank[a.spot]??3)-(rank[b.spot]??3)).slice(0,24);await Promise.all(SPON.map(async o=>{if(o.picture)o.im=await im('img/'+o.picture)}))}catch(e){SPON=[]}try{buildSigns({up,phone,arms,play})}catch(e){console.error(e);SPON=[];buildSigns({up,phone,arms,play})}sponsors()}tune();reset();
+ palT=tex(p,true,0);gl.bindTexture(gl.TEXTURE_2D,palT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);{try{const today=new Date().toLocaleDateString('en-CA'),live=o=>o&&o.name&&(!o.from||o.from<=today)&&(!o.until||today<=o.until),rank={main:0,town:1,shop:2,sign:3};SPON=((await(await fetch('sponsors.json')).json()).sponsors||[]).filter(live).sort((a,b)=>(rank[a.spot]??3)-(rank[b.spot]??3)).slice(0,24);await Promise.all(SPON.map(async o=>{if(o.picture)o.im=await im('img/'+o.picture)}))}catch(e){SPON=[]}try{buildSigns({up,phone,arms,play,em,fp,memes})}catch(e){console.error(e);SPON=[];buildSigns({up,phone,arms,play,em,fp,memes})}sponsors()}tune();reset();
  $('go').disabled=false;$('go').textContent='Start the sleigh';$('go').focus({preventScroll:true});Snd.load();if(!REC)requestAnimationFrame(loop);window.SANTA={step,go,photo,hop,steer:go_,AI,get P(){return P},get run(){return run},get ents(){return ents},set ents(v){ents=v},get items(){return items},get signs(){return signs},proj(w){const z=Math.max(E_[2]-w[2],0)**2,b=[w[0]+KB[0]*z,w[1]-KB[1]*z,w[2],1],c=[0,1,2,3].map(i=>V[i]*b[0]+V[i+4]*b[1]+V[i+8]*b[2]+V[i+12]);return[c[0]/c[3]*.5+.5,.5-c[1]/c[3]*.5]},ADS,get flash(){return flash},get time(){return time},ends:()=>overT,card,big,msg,MESH,CFG,fix:(w,h)=>{fixed=[w,h];W=0;resize()},cam,set demo(v){demo=v},Snd,draw,get perf(){return{ms:slowF,maxD,msaa:ms,bloom,W,H,spr:sprN}},gl}}
 function tune(){Object.assign(CFG,{arm:2.1,deerX:2.0,deerZ:9.6,elfS:1.22,hip:2.1,dizzy:5.4,pick:1.3,ps:{cookie:1.35,star:1.35,cocoa:1.9,gift:1.1},bearArm:2.15,sayY:10})}
 load().catch(e=>{$('go').textContent='Something froze. Please reload.';console.error(e)});
