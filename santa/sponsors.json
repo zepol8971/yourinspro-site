@@ -1,6 +1,34 @@
 {
- "how": "One block per paying sponsor in 'sponsors'. spot = sign, shop, town or main. where = for a shop: cocoa, toys or books; for a town: Oakleaf, Orange Park, Middleburg, Fleming Island, Green Cove or Jax Beach. name = big words. line = small words (| starts a new line). foot = words in the bar at the bottom of the sign. link = web page (https). phone = optional. picture = a file inside img/ (square works best). color, color2 = sign background. from, until = YYYY-MM-DD; the spot turns itself on and off.",
- "sponsors": [],
+ "how": "One block per paying sponsor in 'sponsors'. spot = sign, shop, town or main. where = for a shop: cocoa, toys or books; for a town: Oakleaf, Orange Park, Middleburg, Fleming Island, Green Cove or Jax Beach. name = big words. line = small words (| starts a new line). foot = words in the bar at the bottom of the sign. link = web page (https). phone = optional. picture = a file inside img/ (square works best). wide = true when the picture is a long logo that should take the place of the name. color, color2 = sign background. from, until = YYYY-MM-DD; the spot turns itself on and off.",
+ "sponsors": [
+  {
+   "name": "NYC Meatballs & Pizzeria",
+   "line": "Pizza, pasta and|New York meatballs",
+   "about": "Pizza, pasta and meatballs in Oakleaf Plantation.",
+   "foot": "nycmeatballs.com",
+   "link": "https://nycmeatballs.com/",
+   "picture": "sponsor-nyc-meatballs.png",
+   "wide": true,
+   "color": "#1c1c1f",
+   "color2": "#000000",
+   "spot": "sign",
+   "from": "2026-12-23",
+   "until": "2027-01-22"
+  },
+  {
+   "name": "SLICE Oakleaf",
+   "line": "Pizza by the slice,|wings and pasta",
+   "about": "Pizza by the slice, whole pies, wings, pasta and subs at Oakleaf Town Center.",
+   "foot": "Oakleaf Town Center",
+   "link": "https://www.facebook.com/SliceOakleaf",
+   "picture": "sponsor-slice.png",
+   "color": "#000000",
+   "color2": "#000000",
+   "spot": "sign",
+   "from": "2026-12-23",
+   "until": "2027-01-22"
+  }
+ ],
  "example": {
   "name": "Business name",
   "line": "What they do|Where they are",

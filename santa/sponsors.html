@@ -24,6 +24,7 @@ main{padding:6px clamp(18px,5vw,64px) 56px;max-width:1180px;margin:auto}
 .s.main{grid-column:1/-1}
 .s .hd{color:#fff;padding:18px 20px;display:flex;align-items:center;gap:14px;min-height:104px}
 .s .hd img{width:68px;height:68px;object-fit:contain;background:#fff;border-radius:16px;padding:6px;flex:none}
+.s .hd img.w{width:132px;height:auto;background:none;border-radius:0;padding:0}
 .s h2{font-size:1.4rem;line-height:1.15;text-wrap:balance}.s.main h2{font-size:clamp(1.5rem,4vw,2.2rem)}
 .s .hd small{display:block;opacity:.92;font-size:.95rem}
 .s .bd{padding:15px 20px 19px;display:flex;flex-direction:column;gap:14px;flex:1;justify-content:space-between}
@@ -56,7 +57,7 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
   L=all.map((o,i)=>({...o,n:i+1})).filter(o=>o.name&&(!o.from||o.from<=today)&&(!o.until||today<=o.until)).sort((a,b)=>(rank[a.spot]??3)-(rank[b.spot]??3))}catch(e){}
  const list=document.getElementById('list');if(!L.length){document.querySelector('.top p span').textContent="Local business signs go up on Santa's street. They keep the game free.";list.append(el('p','none',"The street is brand new, so the first signs are still open."));return}
  document.getElementById('kid').hidden=false;
- for(const o of L){const c=el('article','s'+(o.spot=='main'?' main':'')),h=el('div','hd');h.style.background=`linear-gradient(120deg,${o.color||'#16366a'},${o.color2||o.color||'#0b1f42'})`;if(o.picture){const i=new Image();i.src='img/'+o.picture;i.alt='';h.append(i)}
+ for(const o of L){const c=el('article','s'+(o.spot=='main'?' main':'')),h=el('div','hd');h.style.background=`linear-gradient(120deg,${o.color||'#16366a'},${o.color2||o.color||'#0b1f42'})`;if(o.picture){const i=new Image();i.src='img/'+o.picture;i.alt='';if(o.wide)i.className='w';h.append(i)}
   const t=el('div');t.append(el('h2','',o.name));if(o.line)t.append(el('small','',o.line.replaceAll('|',' ')));h.append(t);const b=el('div','bd');b.append(el('p','',o.about||''));const g=el('div','go b');
   if(/^https:\/\//.test(o.link||'')){const a=el('a','','Visit '+o.name);a.href=o.link;a.target='_blank';a.rel='sponsored noopener';a.addEventListener('click',()=>count('sponsor-'+Math.min(24,o.n)));g.append(a)}
   if(o.phone){const a=el('a','t','Call '+o.phone);a.href='tel:'+o.phone.replace(/[^\d+]/g,'');a.addEventListener('click',()=>count('sponsor-'+Math.min(24,o.n)));g.append(a)}
